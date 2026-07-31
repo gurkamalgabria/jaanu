@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Jaanu?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#ffd6e8;
+    --pink-2:#ffb3d1;
+    --coral:#ff8fa3;
+    --plum:#a13d63;
+    --cream:#fff5f8;
+    --shadow: rgba(161,61,99,0.25);
+    --grad-1: linear-gradient(135deg, #ffe3ee 0%, #ffc2dd 45%, #ffb1cf 100%);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    color:var(--plum);
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--grad-1);
+    background-size:200% 200%;
+    animation: driftGradient 12s ease infinite;
+    overflow:hidden;
+    transition: background 0.8s ease;
+    padding:20px;
+  }
+
+  @keyframes driftGradient{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    min-height:480px;
+  }
+
+  .screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:rgba(255,255,255,0.55);
+    backdrop-filter: blur(6px);
+    border-radius:32px;
+    box-shadow: 0 20px 45px var(--shadow), 0 2px 8px rgba(161,61,99,0.15);
+    padding:40px 32px;
+    opacity:1;
+    transform:scale(1);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .screen.hidden{
+    opacity:0;
+    transform:scale(0.92);
+    pointer-events:none;
+    position:absolute;
+  }
+
+  /* ---------- 404 SCREEN ---------- */
+  .error-code{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:clamp(64px, 14vw, 96px);
+    color:var(--coral);
+    margin:0;
+    line-height:1;
+    letter-spacing:2px;
+  }
+
+  .error-title{
+    font-family:'Fredoka', sans-serif;
+    font-size:clamp(20px, 5vw, 26px);
+    font-weight:600;
+    margin:8px 0 6px;
+  }
+
+  .error-sub{
+    font-size:15px;
+    color:#c06284;
+    margin:0 0 28px;
+    max-width:320px;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    border:none;
+    border-radius:999px;
+    padding:14px 34px;
+    cursor:pointer;
+    box-shadow: 0 8px 18px var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+  }
+
+  .btn:hover{
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 22px var(--shadow);
+  }
+
+  .btn:active{
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-primary{
+    background: linear-gradient(135deg, #ff8fa3, #ff6f91);
+    color:#fff;
+  }
+
+  .btn-yes{
+    background: linear-gradient(135deg, #7ee8b8, #4fd18e);
+    color:#fff;
+  }
+
+  .btn-no{
+    background: #fff;
+    color:var(--plum);
+    border:2px solid #ffc2dd;
+  }
+
+  .btn-row{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+    transition: opacity 0.9s ease;
+  }
+
+  .btn-row.fading{
+    opacity:0;
+  }
+
+  .btn.jumping{
+    position:fixed;
+    z-index:50;
+    transition: left 0.35s ease, top 0.35s ease, transform 0.25s ease;
+  }
+
+  /* ---------- JAANU SCREEN ---------- */
+  .heart-emoji{
+    font-size:56px;
+    margin-bottom:6px;
+    transition: transform 0.3s ease;
+  }
+
+  .valentine-title{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:clamp(24px, 6vw, 32px);
+    margin:0 0 28px;
+  }
+
+  .agreement{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--plum);
+    background:rgba(255,255,255,0.7);
+    border-radius:20px;
+    padding:20px 22px;
+    margin-top:22px;
+    max-width:360px;
+    box-shadow: 0 6px 16px rgba(161,61,99,0.12);
+    opacity:0;
+    transform:translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .agreement.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .agreement strong{
+    display:block;
+    margin-bottom:8px;
+    font-family:'Fredoka', sans-serif;
+    font-size:16px;
+  }
+
+  .agreement ul{
+    text-align:left;
+    margin:0 0 8px;
+    padding-left:20px;
+  }
+
+  .agreement li{ margin-bottom:4px; }
+
+  .btn-next{
+    background: linear-gradient(135deg, #ffb86b, #ff8fa3);
+    color:#fff;
+    margin-top:24px;
+    opacity:0;
+    transform:translateY(10px) scale(0.95);
+    pointer-events:none;
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-next.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    pointer-events:auto;
+  }
+
+  .note-emoji{
+    font-size:52px;
+    margin-bottom:6px;
+  }
+
+  .note-card{
+    font-size:15px;
+    line-height:1.8;
+    color:var(--plum);
+    background:rgba(255,255,255,0.75);
+    border-radius:22px;
+    padding:24px 26px;
+    max-width:400px;
+    max-height:320px;
+    overflow-y:auto;
+    box-shadow: 0 8px 20px rgba(161,61,99,0.15);
+    text-align:left;
+  }
+
+  /* confetti */
+  .confetti-piece{
+    position:fixed;
+    top:-10px;
+    width:9px;
+    height:14px;
+    z-index:40;
+    pointer-events:none;
+    border-radius:2px;
+    animation-name: confettiFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes confettiFall{
+    0%{ transform: translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform: translateY(110vh) rotate(720deg); opacity:0.9; }
+  }
+
+  @media (max-width:480px){
+    .screen{ padding:32px 20px; border-radius:24px; }
+    .btn{ padding:12px 26px; font-size:14.5px; }
+  }
+</style>
+</head>
+<body id="body">
+
+<div class="stage">
+
+  <!-- 404 SCREEN -->
+  <div class="screen" id="screen-404">
+    <p class="error-code">404</p>
+    <h1 class="error-title">Oops, page not found!</h1>
+    <p class="error-sub">Looks like this page wandered off somewhere. Let's bring it back.</p>
+    <button class="btn btn-primary" id="refresh-btn">Refresh</button>
+  </div>
+
+  <!-- JAANU SCREEN -->
+  <div class="screen hidden" id="screen-jaanu">
+    <div class="heart-emoji" id="heart-emoji">💔</div>
+    <h1 class="valentine-title">Will you be my jaanu?</h1>
+
+    <div class="btn-row" id="btn-row">
+      <button class="btn btn-yes" id="yes-btn">YES</button>
+      <button class="btn btn-no" id="no-btn">NO</button>
+    </div>
+
+    <div class="agreement" id="agreement">
+      <strong>By clicking YES you agree to:</strong>
+      <ul>
+        <li>Unlimited hugs and yaps</li>
+        <li>Lifetime supply of puchis</li>
+        <li>Mutual chijji stealing rights</li>
+      </ul>
+      Effective immediately! 🚀
+    </div>
+
+    <button class="btn btn-next" id="next-btn">Next</button>
+  </div>
+
+  <!-- NOTE SCREEN -->
+  <div class="screen hidden" id="screen-note">
+    <div class="note-emoji">🤎</div>
+    <h1 class="valentine-title">A little note from me</h1>
+    <div class="note-card" id="note-card">
+      hope u happy vanu meri jaanuuuuuuuuu.. not your bf rn but YOUR BANDA FOREVER AND WILL LOVEE YOU FOREVERRRRRRR JANUUU... happy girlfriends day meriii lugaiii lets have a great time and enjoy every second with each other... fullfilling fantasies , 'us when' and carrying this bond of special friendship... this legacy this friends to lovers phase this vanu to jaanuuuuu phasee ahead with great loyalty trust and LOVE- i will always stand for you- with you- close to you.... SHINE AND ACHEIVE ALL YOUR GOALS.. i'll carry on always. mwah (cheeks hehe)
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const body = document.getElementById('body');
+  const screen404 = document.getElementById('screen-404');
+  const screenJaanu = document.getElementById('screen-jaanu');
+  const screenNote = document.getElementById('screen-note');
+  const refreshBtn = document.getElementById('refresh-btn');
+  const yesBtn = document.getElementById('yes-btn');
+  const noBtn = document.getElementById('no-btn');
+  const btnRow = document.getElementById('btn-row');
+  const agreement = document.getElementById('agreement');
+  const heartEmoji = document.getElementById('heart-emoji');
+  const nextBtn = document.getElementById('next-btn');
+
+  // ---------- 404 -> Jaanu transition ----------
+  refreshBtn.addEventListener('click', () => {
+    screen404.classList.add('hidden');
+    screenJaanu.classList.remove('hidden');
+  });
+
+  // ---------- Background gradients for NO clicks ----------
+  const gradients = [
+    'linear-gradient(135deg, #d9f2ff 0%, #b8e2ff 45%, #a0d4ff 100%)',
+    'linear-gradient(135deg, #fff3d6 0%, #ffe3a1 45%, #ffd47f 100%)',
+    'linear-gradient(135deg, #e2ffe0 0%, #bdf5bb 45%, #9be89a 100%)',
+    'linear-gradient(135deg, #f0e2ff 0%, #d9baff 45%, #c79cff 100%)',
+    'linear-gradient(135deg, #ffe0ec 0%, #ffb8cf 45%, #ff9fbf 100%)',
+    'linear-gradient(135deg, #dfffff 0%, #b3f5f0 45%, #8fe8e0 100%)'
+  ];
+
+  let noClickCount = 0;
+
+  noBtn.addEventListener('click', () => {
+    noClickCount++;
+
+    // change background gradient
+    const grad = gradients[Math.floor(Math.random() * gradients.length)];
+    body.style.background = grad;
+    body.style.backgroundSize = '200% 200%';
+
+    // change emoji after two clicks
+    if (noClickCount >= 2) {
+      heartEmoji.textContent = '😭';
+    }
+
+    // jump to random spot
+    noBtn.classList.add('jumping');
+    const btnWidth = noBtn.offsetWidth || 120;
+    const btnHeight = noBtn.offsetHeight || 50;
+    const maxX = window.innerWidth - btnWidth - 20;
+    const maxY = window.innerHeight - btnHeight - 20;
+    const randX = Math.max(10, Math.random() * maxX);
+    const randY = Math.max(10, Math.random() * maxY);
+    noBtn.style.left = randX + 'px';
+    noBtn.style.top = randY + 'px';
+  });
+
+  // keep NO in bounds if the window is resized
+  window.addEventListener('resize', () => {
+    if (noBtn.classList.contains('jumping')) {
+      const btnWidth = noBtn.offsetWidth || 120;
+      const btnHeight = noBtn.offsetHeight || 50;
+      const maxX = window.innerWidth - btnWidth - 20;
+      const maxY = window.innerHeight - btnHeight - 20;
+      noBtn.style.left = Math.min(parseFloat(noBtn.style.left) || 0, maxX) + 'px';
+      noBtn.style.top = Math.min(parseFloat(noBtn.style.top) || 0, maxY) + 'px';
+    }
+  });
+
+  // ---------- YES click ----------
+  yesBtn.addEventListener('click', () => {
+    // reveal agreement message
+    agreement.classList.add('show');
+    heartEmoji.textContent = '💖';
+
+    // hide both buttons smoothly after 1 second
+    setTimeout(() => {
+      btnRow.classList.add('fading');
+      setTimeout(() => {
+        btnRow.style.display = 'none';
+      }, 900);
+    }, 1000);
+
+    // confetti for 5 seconds
+    launchConfetti(5000);
+
+    // reveal the Next button once things have settled
+    setTimeout(() => {
+      nextBtn.classList.add('show');
+    }, 1800);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    screenJaanu.classList.add('hidden');
+    screenNote.classList.remove('hidden');
+  });
+
+  function launchConfetti(duration) {
+    const colors = ['#ff8fa3', '#ffd166', '#8fe3a1', '#8fc5ff', '#d69eff', '#ff6f91'];
+    const end = Date.now() + duration;
+
+    const interval = setInterval(() => {
+      if (Date.now() > end) {
+        clearInterval(interval);
+        return;
+      }
+      createConfettiPiece(colors);
+    }, 60);
+
+    // safety cleanup of any leftover pieces after duration + fall time
+    setTimeout(() => {
+      document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+    }, duration + 3500);
+  }
+
+  function createConfettiPiece(colors) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * window.innerWidth + 'px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const fallDuration = 2.5 + Math.random() * 1.5;
+    piece.style.animationDuration = fallDuration + 's';
+    piece.style.opacity = 0.9;
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, fallDuration * 1000 + 200);
+  }
+</script>
+
+</body>
+</html>
